@@ -1,7 +1,7 @@
 ---
-title: "Replace with your question"
-author: "Your Name"
-date: today
+title: "Quantifying potential species within Aliatypus thompsoni"
+author: "Grant Wass"
+date: 12/10/26
 format:
   html:
     embed-resources: true
@@ -56,11 +56,20 @@ library(tictoc)
 
 Route (menu, reproduce, or my own; for the menu, which question):
 
+My own
+
 Question, in one sentence:
+
+Utilizing bootstrapping methods, can I quantify potential species-level diversity within the Southern Calfornia-endemic trapdoor spider species Aliatypus thompsoni?
 
 Prediction, written before any analysis, with a number if you can:
 
-GitHub repository link:
+I believe that we will recover species-level phylogenetic splits higher than the baseline value of 70% (@hillis1993bootstrap) by employing bootstrapping-based maximum likelihood phylogeny reconstruction. This is because there is a lot of geographic structuring that promotes allopatric species across the California Floristic province, especially where Aliatypus populations straddle the mountain range surrounding the extant Central Valley.
+
+GitHub repository link: 
+
+https://github.com/gywass/EEB_177_FINAL_PROJECT/tree/main
+
 :::
 
 # Question
