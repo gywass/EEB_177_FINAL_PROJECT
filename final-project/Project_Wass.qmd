@@ -99,7 +99,37 @@ table with the tidyverse.
 # Example for the hurricane lizards; use your own file name(s):
 # lizards <- read_csv("data/lizards.csv")
 
+library(tidyverse)
+library(ape)
+
+DNAData <- read.nexus.data("DNADataset2_eeb177proj.nexus")
+DNAData1 <- as_tibble(as.list(DNAData))
+DNAData2 <- t(DNAData1)
+DNADataFinal <- as.data.frame(DNAData2) |>
+  rownames_to_column("Species Name") |>
+  as_tibble()
+colnames(DNADataFinal) <- c(colnames(DNADataFinal)[1], paste("nucleotide", seq_len(ncol(DNADataFinal))))
+
+head(DNADataFinal)
+
 ```
+
+```{r}
+sum(is.na(DNADataFinal))
+
+actual_na_characters <- c("N", "?", "n", "-")
+actual_nas <- sum(as.matrix(DNADataFinal[-1]) %in% actual_na_characters)
+actual_nas
+
+total_nas <- (843037 - 1) * 85
+total_nas
+
+(actual_nas / total_nas) * 100
+```
+
+# Missing Values - what happened?
+
+Having worked with phylogenetic data before, I am aware that .nexus files store missing data not as NA values, but rather as computed characters that stand for various ambiguities. As such, I first demonstrated that NAs were not present in the dataset, then I looked for all "ambiguous/missing" characters in my DNADataFinal dataset, and then calculated a percentage of missing nucleotide data. I found that this percentage was around 6.724729%, meaning that I have 6.724729% missing nucleotide data in my Aliatypus dataset. These missing values will still be employed in my phylogeny, and reconstructed as gaps.
 
 <!--
 FIGURES (4 points, shared with Figure 2 below): Figure 1 shows the data behind
@@ -213,7 +243,7 @@ At least 500 words for the whole report, and at least two figures.
 
 # Code authorship
 
-All code in this report is my own. I did not use AI for any part of this project. <!-- Name anyone who helped. -->
+All code in this report is my own. I did not use AI for any part of this project. <!-- Isaac Zhang (minimal guidance on scripting, not in this class, classmate from STATS 20 last Spring, Introduction to R). -->
 
 # References
 
