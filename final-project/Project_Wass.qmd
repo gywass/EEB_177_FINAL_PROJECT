@@ -153,34 +153,29 @@ dnaalignmentproper <- phangorn::as.phyDat(dnabinalignment)
 
 parsimonystart <- phangorn::random.addition(dnaalignmentproper)
 parsimony(parsimonystart, dnaalignmentproper)
-plot(parsimonystart, cex = 0.35)
+plot(parsimonystart, cex = 0.32)
 ```
 
 # Measurement
 
 <!--
 MEASUREMENT (6 points):
-1. Choose the statistic that answers your question. For example, measure()
-   could take all the seedlings of one species and return the difference in
-   mean height between sun and shade. If you use a model, choose one named
-   coefficient to extract. Comment your function with its input and output.
-2. In the hand check below, show a few example rows and work out the expected
-   value. Run your function on those rows and show what it returned. For a
-   model, fit one small example in R, read the chosen coefficient's estimate
-   from the summary yourself, and compare it with what your function extracts
-   from that same fit. For a fixed effect in a mixed model, use the fixed-effects
-   table.
-3. Nest your real data by group (at least two groups). Use map_vec() to get
-   one observed value per group. If fitting models, you can first fit one per
-   group with map(), then use map_vec() to extract the chosen coefficient.
-4. In one or two sentences below, say why you chose this number and how it
-   answers your question.
+1. Choose the statistic that answers your question. For example, measure() could take all the seedlings of one species and return the difference in mean height between sun and shade. If you use a model, choose one named coefficient to extract. Comment your function with its input and output.
+
+2. In the hand check below, show a few example rows and work out the expected value. Run your function on those rows and show what it returned. For a model, fit one small example in R, read the chosen coefficient's estimate from the summary yourself, and compare it with what your function extracts from that same fit. For a fixed effect in a mixed model, use the fixed-effects table.
+
+3. Nest your real data by group (at least two groups). Use map_vec() to get one observed value per group. If fitting models, you can first fit one per group with map(), then use map_vec() to extract the chosen coefficient.
+
+4. In one or two sentences below, say why you chose this number and how it answers your question.
 -->
 
-Why this number:
+Why this number: I am going to be using genetic distance across UCE loci, or the raw correlative amount of nucleotides different across sequences per gene, as my number for this part of the assignment. While genetic distance alone does not consider mutation rates and nucleotide state changes the way substitution models do, genetic distance can serve as a proxy for phylogenetic partitioning, and is commonly used in single locus species delimitation analyses such as Assemble Species by Automatic Partitioning (ASAP; @puillandre2020asap). 
 
 ```{r}
 #| label: measure
+
+distance_measured <- dist.dna(dnabinalignment.tibble, model = "raw", as.matrix = TRUE)
+print(distance_measured)
 
 ```
 
@@ -189,10 +184,29 @@ My hand check (how I got the expected value and how it compares with my function
 ```{r}
 #| label: measure-check
 
+###Unfortunately, calculating distance is not an easy arithmetic task, so I will instead slice a subset and run the same algorithm to derive distance values.
+
+sliced_DNA_samples <- DNADataFinal |> slice_sample(n = 8)
+
+
+dna_sliced <- as.matrix(sliced_DNA_samples[ , -1])
+rownames(dna_sliced) <- sliced_DNA_samples$`Species Name`
+dnasliced.tibble <- as.DNAbin(dna_sliced)
+
+distance_sliced_measured <- dist.dna(dnasliced.tibble, model = "raw", as.matrix = TRUE)
+print(distance_sliced_measured)
+
 ```
 
 ```{r}
 #| label: observed
+
+###map_vec probably won't fit my data very well since we only have ~6.7% sequence length loss by indeterminate ("NA") values, so length being compared across sequences likely won't help me draw good conclusions. Instead, I am creating a bar plot showing the distance (x-axis) between homologous sites (y-axis) across my full genomic sampling.
+
+distance_measured.vectorized <- distance_measured |> as.vector() |> unlist()
+
+ggplot(data.frame(dist = distance_measured.vectorized),
+       aes(x = dist)) + geom_histogram(bins = 40)
 
 ```
 
