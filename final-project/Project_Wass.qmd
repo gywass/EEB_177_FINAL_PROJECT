@@ -132,15 +132,28 @@ total_nas
 Having worked with phylogenetic data before, I am aware that .nexus files store missing data not as NA values, but rather as computed characters that stand for various ambiguities. As such, I first demonstrated that NAs were not present in the dataset, then I looked for all "ambiguous/missing" characters in my DNADataFinal dataset, and then calculated a percentage of missing nucleotide data. I found that this percentage was around 6.724729%, meaning that I have 6.724729% missing nucleotide data in my Aliatypus dataset. These missing values will still be employed in my phylogeny, and reconstructed as gaps.
 
 <!--
-FIGURES (4 points, shared with Figure 2 below): Figure 1 shows the data behind
-your question. Axis labels with units, a caption, and colors that work for
-color-blind readers. Refer to it in the text as @fig-data.
+FIGURES (4 points, shared with Figure 2 below): Figure 1 shows the data behind your question. Axis labels with units, a caption, and colors that work for color-blind readers. Refer to it in the text as @fig-data.
 -->
 
 ```{r}
 #| label: fig-data
-#| fig-cap: "Replace with a caption that says what the figure shows."
+#| fig-cap: "Parsimony tree displaying least possible changes in nucleotides between Aliatypus sequences."
 
+###First, need to download dependencies and ensure I can reform tibbles into correct format to construct phylogenies, then I will construct a parsimony phylogeny delineating least state changes between DNA sequences.
+
+library(phangorn)
+library(phytools)
+
+dna_mat <- as.matrix(DNADataFinal[ , -1])
+rownames(dna_mat) <- DNADataFinal$`Species Name`
+dnabinalignment.tibble <- as.DNAbin(dna_mat)
+
+dnabinalignment <- nexus2DNAbin(DNAData)
+dnaalignmentproper <- phangorn::as.phyDat(dnabinalignment)
+
+parsimonystart <- phangorn::random.addition(dnaalignmentproper)
+parsimony(parsimonystart, dnaalignmentproper)
+plot(parsimonystart, cex = 0.35)
 ```
 
 # Measurement
