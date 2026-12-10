@@ -277,7 +277,7 @@ plotBS(gtr_model$tree, many_bootstrap_worlds, type = "phylogram", cex = 0.32)
 
 # Answer
 
-As I have recovered two different species-level splits (similar in depth to those considered interspecies) with bootstrap values above 70% (@hillis1993), this means that there is indeed potential for more than one species within Aliatypus thompsoni, which is concurrent with my prediction. One limitation of this study is that fossil priors or molecular clock priors cannot be implemented as the tree was not inferred within a Bayesian framewok, as such, the next step would be to date the tree with Bayesian methods. This would not only allow me to derive divergence dates, but also infer the biogeographic events that led to observed allopatry within A. thompsoni. 
+As I have recovered two different species-level splits (similar in depth to those considered interspecies) with bootstrap values above 70% (@hillis1993bootstrap), this means that there is indeed potential for more than one species within Aliatypus thompsoni, which is concurrent with my prediction. One limitation of this study is that fossil priors or molecular clock priors cannot be implemented as the tree was not inferred within a Bayesian framewok, as such, the next step would be to date the tree with Bayesian methods. This would not only allow me to derive divergence dates, but also infer the biogeographic events that led to observed allopatry within A. thompsoni. 
 
 <!--
 ANSWER (4 points):
