@@ -49,6 +49,7 @@ The template contains no analysis code: every function and figure is yours.
 #| message: false
 library(tidyverse)
 library(tictoc)
+library(BiocManager)
 ```
 
 ::: {.callout-note}
@@ -292,12 +293,6 @@ At least 500 words for the whole report, and at least two figures.
 
 ###Not directly applicable, as the topology across my phylogenies differ slightly, and pulling support values as tabular data is not possible with current packages as far as I know (@ape; @phangorn; @phytools)
 
-```
-
-```{r}
-renv::init()
-renv::snapshot()
-renv::restore()
 ```
 
 

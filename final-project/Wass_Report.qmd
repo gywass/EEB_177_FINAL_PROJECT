@@ -5,7 +5,7 @@ format: html
 editor: visual
 ---
 
-## Final Project - Aliatypus Speciation
+## Final Project - Aliatypus Speciation  Link: <https://github.com/gywass/EEB_177_FINAL_PROJECT/tree/main>
 
 Species delimitation, or the determination of species utilizing established frameworks known as species concepts, is a convoluted, complicated process that can be tackled from multiple angles. For example, traditional taxonomy heavily employs differing aspects of morphology utilizing the morphological species concept in the absence of genetic data, whereas the phylogenetic species concept is employed when the least reducible clade, or group with differing ancestry, is distinguished from the one adjacent. The latter, which is heavily employed in integrative taxonomy and tends to utilize morphological and genomic data, can be tested utilizing bootstrapping methods, and is commonly done so utilizing maximum-likelihood phylogeny inference and mathematical models that account for mutation rates (\@tavare1986gtr). 
 
